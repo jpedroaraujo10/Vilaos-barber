@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vilão's Barber | Relatórios</title>
+  <link rel="icon" type="image/jpeg" href="img/logo-vilaos.jpg">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+  <aside class="barra-lateral">
+    <div class="topo-lateral">
+      <h1 class="logo">Vilão's Barber</h1>
+      <label for="menu-toggle" class="btn-recolher" title="Recolher ou expandir menu">&#9776;</label>
+    </div>
+
+    <nav class="menu">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="servicos.html">Serviços</a></li>
+        <li><a href="agendar.html">Agendar</a></li>
+        <li><a href="agendamentos.html">Agendamentos</a></li>
+        <li><a href="relatorios.html" class="ativo">Relatórios</a></li>
+        <li><a href="login.html" id="link-auth">Entrar</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <div class="conteudo-principal">
+    <button type="button" id="btn-tema" class="btn-tema-topo" title="Alternar tema">🌙 Escuro</button>
+    <main class="container">
+      <header class="cabecalho-pagina">
+        <h2>Relatório de Faturamento</h2>
+        <p>Acompanhe o faturamento, o ticket médio e o desempenho de cada barbeiro no período.</p>
+
+        <div class="barra-filtros">
+          <select id="filtro-periodo">
+            <option value="hoje">Hoje</option>
+            <option value="semana">Últimos 7 dias</option>
+            <option value="mes" selected>Este mês</option>
+            <option value="todos">Todo o período</option>
+          </select>
+          <select id="filtro-barbeiro">
+            <option value="todos">Todos os barbeiros</option>
+          </select>
+          <button type="button" id="btn-limpar-filtros" class="btn-outline">Limpar filtros</button>
+        </div>
+        <p id="feedback-relatorio" class="feedback"></p>
+      </header>
+
+      <section>
+        <h2>Resumo do Período</h2>
+        <div class="grid-cards">
+          <article class="card">
+            <h3>Faturamento Realizado</h3>
+            <p class="numero-destaque" id="valor-faturamento">R$ 0,00</p>
+          </article>
+          <article class="card">
+            <h3>Previsto (Pendentes)</h3>
+            <p class="numero-destaque" id="valor-previsto">R$ 0,00</p>
+          </article>
+          <article class="card">
+            <h3>Ticket Médio</h3>
+            <p class="numero-destaque" id="valor-ticket">R$ 0,00</p>
+          </article>
+          <article class="card">
+            <h3>Cancelamentos</h3>
+            <p class="numero-destaque" id="valor-cancelamentos">0</p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>Ranking de Barbeiros</h2>
+        <div class="tabela-responsiva">
+          <table class="tabela-agenda">
+            <thead>
+              <tr>
+                <th>Posição</th>
+                <th>Barbeiro</th>
+                <th>Atendimentos</th>
+                <th>Faturamento</th>
+                <th>Ticket Médio</th>
+              </tr>
+            </thead>
+            <tbody id="corpo-tabela-ranking"></tbody>
+          </table>
+          <p id="mensagem-ranking-vazia" class="oculto">Nenhum atendimento concluído neste período.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Serviços Mais Realizados</h2>
+        <div class="tabela-responsiva">
+          <table class="tabela-agenda">
+            <thead>
+              <tr>
+                <th>Serviço</th>
+                <th>Quantidade</th>
+                <th>Participação</th>
+              </tr>
+            </thead>
+            <tbody id="corpo-tabela-servicos"></tbody>
+          </table>
+          <p id="mensagem-servicos-vazia" class="oculto">Nenhum serviço concluído neste período.</p>
+        </div>
+        <p id="texto-atualizado"></p>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <p>&copy; 2026 Vilão's Barber - Prática de Programação (N2)</p>
+    </footer>
+  </div>
+
+  <script src="js/dados.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/tema.js" defer></script>
+  <script src="js/relatorios.js" defer></script>
+</body>
+</html>
