@@ -249,13 +249,28 @@ function inicializarTema() {
         }
       });
     }
+
+    // coloca o link de relatorios no menu, só pro admin
+    // assim nao precisa mexer no menu de todas as paginas
+    // o if de baixo evita duplicar o link na propria tela de relatorios que ja tem ele no html
+    if (listaMenu && !listaMenu.querySelector('a[href="relatorios.html"]')) {
+      const itemRelatorios = document.createElement("li");
+      const linkRelatorios = document.createElement("a");
+      linkRelatorios.href = "relatorios.html";
+      linkRelatorios.textContent = "Relatórios";
+      // coloca antes do link de sair pra ficar no mesmo lugar em todas as telas
+      const linkSair = listaMenu.querySelector("#link-auth");
+      itemRelatorios.appendChild(linkRelatorios);
+      listaMenu.insertBefore(itemRelatorios, linkSair ? linkSair.closest("li") : null);
+    }
   }
 
   const linksMenu = document.querySelectorAll("nav a");
   linksMenu.forEach(function (link) {
     const destino = link.getAttribute("href");
     const itemLista = link.closest("li");
-    const rotasAdmin = ["servicos.html", "clientes.html", "usuarios.html", "barbeiros.html"];
+    // relatorios entrou aqui pra cliente e visitante nao verem o link
+    const rotasAdmin = ["servicos.html", "clientes.html", "usuarios.html", "barbeiros.html", "relatorios.html"];
 
     if (!usuario) {
       if (rotasAdmin.includes(destino) || destino === "agendar.html" || destino === "agendamentos.html") {
