@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vilão's Barber | Serviços</title>
+  <link rel="icon" type="image/jpeg" href="img/logo-vilaos.jpg">
   <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
@@ -11,7 +12,9 @@
 
   <aside class="barra-lateral">
     <div class="topo-lateral">
-      <h1 class="logo">Vilão's Barber</h1>
+      <a href="index.html" class="logo-link">
+        <img src="img/logo-vilaos.jpg" alt="Vilão's Barber" class="logo-img">
+      </a>
       <label for="menu-toggle" class="btn-recolher" title="Recolher ou expandir menu">&#9776;</label>
     </div>
 
@@ -21,6 +24,7 @@
         <li><a href="servicos.html" class="ativo">Serviços</a></li>
         <li><a href="agendar.html">Agendar</a></li>
         <li><a href="agendamentos.html">Meus Agendamentos</a></li>
+        <li><a href="clientes.html" id="link-clientes">Clientes</a></li>
         <li><a href="login.html" id="link-auth">Entrar</a></li>
       </ul>
     </nav>
@@ -29,25 +33,79 @@
   <div class="conteudo-principal">
     <button type="button" id="btn-tema" class="btn-tema-topo" title="Alternar tema">🌙 Escuro</button>
     <main class="container">
-      <section class="cabecalho-pagina">
-        <h2>Catálogo de Serviços</h2>
-        <p>Filtre por categoria ou pesquise pelo nome do serviço.</p>
+      <!-- VISÃO 1: CATÁLOGO DE SERVIÇOS -->
+      <div id="secao-catalogo-servicos">
+        <section class="cabecalho-pagina">
+          <h2>Catálogo de Serviços</h2>
+          <p>Gerencie os cortes, barbas e combos disponíveis na barbearia.</p>
 
-        <div class="barra-filtros">
-          <input type="text" id="busca-servico" placeholder="Buscar serviço (ex: Corte, Barba...)">
-          <select id="filtro-categoria">
-            <option value="todos">Todas as categorias</option>
-            <option value="Cabelo">Cabelo</option>
-            <option value="Barba">Barba</option>
-            <option value="Combo">Combos</option>
-            <option value="Estética">Estética</option>
-          </select>
-        </div>
-      </section>
+          <div class="barra-filtros" style="flex-wrap: wrap; gap: 10px; align-items: center;">
+            <button type="button" id="btn-toggle-novo-servico" class="btn-primario oculto">+ Novo Serviço</button>
+            <input type="text" id="filtro-busca-servico" placeholder="Buscar serviço por nome ou descrição...">
+            <select id="filtro-categoria-servico"></select>
+          </div>
+        </section>
 
-      <section>
-        <div class="grid-cards" id="catalogo-servicos"></div>
-      </section>
+        <section id="painel-novo-servico" class="card oculto" style="margin-bottom: 24px;">
+          <h3 style="margin-bottom: 16px;">Cadastrar Novo Serviço</h3>
+          <form id="form-novo-servico" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;">
+            <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+              <label for="servico-nome">Nome do Serviço *</label>
+              <input type="text" id="servico-nome" placeholder="Ex: Platinado Completo" required style="width: 100%;">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+              <label for="servico-categoria">Categoria *</label>
+              <select id="servico-categoria" required style="width: 100%;"></select>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+              <label for="servico-preco">Valor (R$) *</label>
+              <input type="text" id="servico-preco" placeholder="Ex: 60,00" required style="width: 100%;">
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+              <label for="servico-duracao">Duração (minutos) *</label>
+              <input type="text" id="servico-duracao" placeholder="Ex: 40" required style="width: 100%;">
+            </div>
+            <div style="grid-column: span 2; display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+              <label for="servico-descricao">Descrição *</label>
+              <input type="text" id="servico-descricao" placeholder="Breve descrição do procedimento..." required style="width: 100%;">
+            </div>
+            <div style="grid-column: 1 / -1; display: flex; gap: 12px; align-items: center; margin-top: 4px;">
+              <button type="submit" class="btn-primario">Salvar Serviço</button>
+              <span id="feedback-novo-servico" style="font-size: 0.9rem;"></span>
+            </div>
+          </form>
+        </section>
+
+        <section id="lista-servicos" class="grid-cards"></section>
+        <p id="mensagem-servicos-vazia" class="oculto">Nenhum serviço encontrado para este filtro.</p>
+      </div>
+
+      <!-- VISÃO 2: CATEGORIAS DE SERVIÇOS (ABERTA PELO SUBMENU) -->
+      <div id="secao-categorias-servicos" class="oculto">
+        <section class="cabecalho-pagina">
+          <h2>Categorias de Serviços</h2>
+          <p>Cadastre e organize as categorias usadas para classificar os serviços da barbearia.</p>
+
+          <form id="form-nova-categoria" class="barra-filtros" style="flex-wrap: wrap; gap: 10px; align-items: center;">
+            <input type="text" id="input-nova-categoria" placeholder="Nome da nova categoria (ex.: Química, Infantil)..." required>
+            <button type="submit" class="btn-primario">+ Adicionar Categoria</button>
+          </form>
+          <p id="feedback-categoria" style="font-size: 0.9rem; margin-top: 8px;"></p>
+        </section>
+
+        <section class="tabela-responsiva">
+          <table class="tabela-agenda">
+            <thead>
+              <tr>
+                <th>Categoria</th>
+                <th>Serviços Vinculados</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="corpo-tabela-categorias"></tbody>
+          </table>
+        </section>
+      </div>
     </main>
 
     <footer class="rodape">
@@ -55,6 +113,9 @@
     </footer>
   </div>
 
-  <script type="module" src="js/servicos.js"></script>
+  <script src="js/dados.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/tema.js" defer></script>
+  <script src="js/servicos.js" defer></script>
 </body>
 </html>

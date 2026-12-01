@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vilão's Barber | Cadastro de Usuários</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+  <aside class="barra-lateral">
+    <div class="topo-lateral">
+      <h1 class="logo">Vilão's Barber</h1>
+      <label for="menu-toggle" class="btn-recolher" title="Recolher ou expandir menu">&#9776;</label>
+    </div>
+
+    <nav class="menu">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="servicos.html">Serviços</a></li>
+        <li><a href="agendar.html">Agendar</a></li>
+        <li><a href="agendamentos.html">Agendamentos</a></li>
+        <li><a href="login.html" id="link-auth">Entrar</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <div class="conteudo-principal">
+    <button type="button" id="btn-tema" class="btn-tema-topo" title="Alternar tema">🌙 Escuro</button>
+    <main class="container">
+      <section class="cabecalho-pagina">
+        <h2>Cadastro de Usuários (Administradores e Clientes)</h2>
+        <p>Gerencie os perfis de acesso, dados de contato, login e senha de administradores e clientes.</p>
+
+        <div class="barra-filtros" style="flex-wrap: wrap; gap: 10px; align-items: center;">
+          <button type="button" id="btn-toggle-novo-usuario" class="btn-primario">+ Novo Usuário</button>
+          <input type="text" id="filtro-busca-usuario" placeholder="Buscar por nome, telefone ou e-mail...">
+          <select id="filtro-perfil-usuario">
+            <option value="todos">Todos os perfis</option>
+            <option value="admin">Administradores</option>
+            <option value="cliente">Clientes</option>
+          </select>
+          <button type="button" id="btn-limpar-filtros-usuario" class="btn-outline">Limpar Filtros</button>
+        </div>
+      </section>
+
+      <section id="painel-novo-usuario" class="card oculto" style="margin-bottom: 24px;">
+        <h3 id="titulo-form-usuario" style="margin-bottom: 16px;">Cadastrar Novo Usuário</h3>
+        <form id="form-usuario" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;">
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label for="usuario-nome">Nome Completo *</label>
+            <input type="text" id="usuario-nome" placeholder="Ex: João Pedro" required>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label for="usuario-perfil">Perfil de Acesso *</label>
+            <select id="usuario-perfil" required>
+              <option value="cliente">Cliente</option>
+              <option value="admin">Administrador</option>
+            </select>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label for="usuario-telefone">Telefone / WhatsApp *</label>
+            <input type="tel" id="usuario-telefone" placeholder="(62) 99999-9999" maxlength="15" required>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label for="usuario-email">E-mail (Login) *</label>
+            <input type="email" id="usuario-email" placeholder="usuario@vilaos.com" required>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label for="usuario-senha">Senha de Acesso *</label>
+            <input type="text" id="usuario-senha" placeholder="Defina a senha" required>
+          </div>
+          <div style="grid-column: 1 / -1; display: flex; gap: 12px; align-items: center; margin-top: 4px;">
+            <button type="submit" id="btn-salvar-usuario" class="btn-primario">Salvar Usuário</button>
+            <button type="button" id="btn-cancelar-edicao-usuario" class="btn-outline oculto">Cancelar Edição</button>
+            <span id="feedback-usuario" style="font-size: 0.9rem;"></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="grid-cards" style="margin-bottom: 1.5rem;">
+        <article class="card">
+          <h3>Total de Usuários</h3>
+          <p class="numero-destaque" id="resumo-total-usuarios">0</p>
+        </article>
+        <article class="card">
+          <h3>Administradores</h3>
+          <p class="numero-destaque" id="resumo-total-admins">0</p>
+        </article>
+        <article class="card">
+          <h3>Clientes</h3>
+          <p class="numero-destaque" id="resumo-total-clientes">0</p>
+        </article>
+      </section>
+
+      <section class="tabela-responsiva">
+        <table class="tabela-agenda">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Perfil</th>
+              <th>Telefone</th>
+              <th>E-mail (Login)</th>
+              <th>Senha</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="corpo-tabela-usuarios"></tbody>
+        </table>
+        <p id="mensagem-usuarios-vazia" class="oculto">Nenhum usuário encontrado para este filtro.</p>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <p>&copy; 2026 Vilão's Barber - Prática de Programação (N2)</p>
+    </footer>
+  </div>
+
+  <script src="js/dados.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/tema.js" defer></script>
+  <script src="js/usuarios.js" defer></script>
+</body>
+</html>

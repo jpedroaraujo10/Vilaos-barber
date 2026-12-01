@@ -1,75 +1,107 @@
-// Exportação de Módulo ES6 + Vetor de Objetos
-export const SERVICOS = [
+const CHAVE_SERVICOS = "vilaos_servicos_v1";
+const CHAVE_CATEGORIAS = "vilaos_categorias_v1";
+
+const CATEGORIAS_PADRAO = [
+  "Cabelo",
+  "Barba",
+  "Combo",
+  "Acabamento",
+  "Tratamento"
+];
+
+const SERVICOS_PADRAO = [
   {
-    id: "corte-social",
+    id: 1,
     nome: "Corte Clássico / Social",
     categoria: "Cabelo",
-    duracao: 30,
     preco: 45.0,
-    destaque: true,
-    descricao: "Corte tradicional na tesoura ou máquina com acabamento na navalha."
+    duracao: 30,
+    descricao: "Corte tradicional na tesoura e máquina com acabamento na navalha."
   },
   {
-    id: "corte-degrade",
-    nome: "Corte Degradê (Fade)",
+    id: 2,
+    nome: "Degradê / Fade Navalhado",
     categoria: "Cabelo",
-    duracao: 45,
     preco: 55.0,
-    destaque: true,
-    descricao: "Disfarce preciso (low, mid ou high fade) com finalização modeladora."
+    duracao: 45,
+    descricao: "Transição limpa com navalha ou shaver e finalização com pomada."
   },
   {
-    id: "barba-terapia",
-    nome: "Barboterapia com Toalha Quente",
+    id: 3,
+    nome: "Barba Completa + Toalha Quente",
     categoria: "Barba",
-    duracao: 35,
     preco: 40.0,
-    destaque: true,
-    descricao: "Modelagem completa com toalha quente, óleos essenciais e pós-barba."
+    duracao: 30,
+    descricao: "Alinhamento com navalha, vapor/toalha quente e óleo hidratante."
   },
   {
-    id: "combo-completo",
-    nome: "Combo Rei (Cabelo + Barba)",
+    id: 4,
+    nome: "Combo Vilão (Corte + Barba)",
     categoria: "Combo",
-    duracao: 75,
-    preco: 85.0,
-    destaque: false,
-    descricao: "Pacote completo com corte de sua preferência e barboterapia."
+    preco: 80.0,
+    duracao: 60,
+    descricao: "Pacote completo com corte à escolha, barba na toalha quente e sobrancelha."
   },
   {
-    id: "sobrancelha-limpeza",
-    nome: "Design de Sobrancelha & Limpeza",
-    categoria: "Estética",
-    duracao: 20,
-    preco: 25.0,
-    destaque: false,
-    descricao: "Alinhamento natural na navalha/pinça e limpeza facial rápida."
+    id: 5,
+    nome: "Sobrancelha na Navalha",
+    categoria: "Acabamento",
+    preco: 15.0,
+    duracao: 15,
+    descricao: "Limpeza e alinhamento natural dos fios."
+  },
+  {
+    id: 6,
+    nome: "Hidratação Capilar Masculina",
+    categoria: "Tratamento",
+    preco: 35.0,
+    duracao: 25,
+    descricao: "Tratamento nutritivo para fortalecimento e brilho dos fios."
   }
 ];
 
-// Declaração de função e laço for tradicional
-export function buscarServicoPorId(id) {
-  for (let i = 0; i < SERVICOS.length; i++) {
-    if (SERVICOS[i].id === id) {
-      return SERVICOS[i];
+function obterListaCategorias() {
+  try {
+    const salvas = localStorage.getItem(CHAVE_CATEGORIAS);
+    if (salvas) {
+      const parsed = JSON.parse(salvas);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed;
+      }
     }
+  } catch (e) {
+    console.warn("Erro ao ler categorias do storage:", e);
   }
-  return null;
+  localStorage.setItem(CHAVE_CATEGORIAS, JSON.stringify(CATEGORIAS_PADRAO));
+  return CATEGORIAS_PADRAO.slice();
 }
 
-// Operador ternário e retorno de objeto
-export function calcularValores(precoBase, ehFidelidade) {
-  const taxaDesconto = ehFidelidade ? 0.15 : 0;
-  const valorDesconto = precoBase * taxaDesconto;
-  const valorFinal = precoBase - valorDesconto;
-
-  return {
-    subtotal: precoBase,
-    desconto: valorDesconto,
-    total: valorFinal
-  };
+function salvarListaCategorias(lista) {
+  localStorage.setItem(CHAVE_CATEGORIAS, JSON.stringify(lista));
 }
 
-export function formatarMoeda(valor) {
-  return valor.toFixed(2).replace(".", ",");
+function obterListaServicos() {
+  try {
+    const salvos = localStorage.getItem(CHAVE_SERVICOS);
+    if (salvos) {
+      const parsed = JSON.parse(salvos);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed;
+      }
+    }
+  } catch (e) {
+    console.warn("Erro ao ler serviços do storage:", e);
+  }
+  localStorage.setItem(CHAVE_SERVICOS, JSON.stringify(SERVICOS_PADRAO));
+  return SERVICOS_PADRAO.slice();
 }
+
+function salvarListaServicos(lista) {
+  localStorage.setItem(CHAVE_SERVICOS, JSON.stringify(lista));
+  SERVICOS.length = 0;
+  for (let i = 0; i < lista.length; i++) {
+    SERVICOS.push(lista[i]);
+  }
+}
+
+const SERVICOS = obterListaServicos();

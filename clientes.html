@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vilão's Barber | Clientes</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+  <aside class="barra-lateral">
+    <div class="topo-lateral">
+      <h1 class="logo">Vilão's Barber</h1>
+      <label for="menu-toggle" class="btn-recolher" title="Recolher ou expandir menu">&#9776;</label>
+    </div>
+
+    <nav class="menu">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="servicos.html">Serviços</a></li>
+        <li><a href="agendar.html">Agendar</a></li>
+        <li><a href="agendamentos.html">Meus Agendamentos</a></li>
+        <li><a href="clientes.html" id="link-clientes" class="ativo">Clientes</a></li>
+        <li><a href="login.html" id="link-auth">Entrar</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <div class="conteudo-principal">
+    <button type="button" id="btn-tema" class="btn-tema-topo" title="Alternar tema">🌙 Escuro</button>
+    <main class="container">
+      <section class="cabecalho-pagina">
+        <h2>Gestão de Clientes</h2>
+        <p>Visualize, cadastre ou edite dados, e-mail de login e senha dos clientes.</p>
+
+        <div class="barra-filtros" style="flex-wrap: wrap; gap: 10px; align-items: center;">
+          <button type="button" id="btn-toggle-novo-cliente" class="btn-primario">+ Novo Cliente</button>
+          <input type="text" id="filtro-busca-cliente" placeholder="Buscar cliente por nome, telefone ou e-mail...">
+          <select id="filtro-origem-cliente">
+            <option value="todos">Todos os clientes</option>
+            <option value="cadastrado">Com cadastro</option>
+            <option value="avulso">Apenas agendamento</option>
+          </select>
+          <button type="button" id="btn-limpar-filtros-cliente" class="btn-outline">Limpar Filtros</button>
+        </div>
+      </section>
+
+      <!-- Formulário retrátil para cadastrar ou editar cliente -->
+      <section id="painel-novo-cliente" class="card oculto" style="margin-bottom: 24px;">
+        <h3 id="titulo-form-cliente" style="margin-bottom: 16px;">Cadastrar Novo Cliente</h3>
+        <form id="form-novo-cliente" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;">
+          <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+            <label for="cliente-nome">Nome Completo *</label>
+            <input type="text" id="cliente-nome" placeholder="Ex: João Pedro" required style="width: 100%;">
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+            <label for="cliente-telefone">Telefone / WhatsApp *</label>
+            <input type="tel" id="cliente-telefone" placeholder="(62) 99999-9999" maxlength="15" required style="width: 100%;">
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+            <label for="cliente-email">E-mail (Login)</label>
+            <input type="email" id="cliente-email" placeholder="cliente@email.com" style="width: 100%;">
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+            <label for="cliente-senha">Senha de Acesso</label>
+            <input type="text" id="cliente-senha" placeholder="Defina ou altere a senha" style="width: 100%;">
+          </div>
+          <div style="grid-column: 1 / -1; display: flex; gap: 12px; align-items: center; margin-top: 4px;">
+            <button type="submit" id="btn-salvar-cliente" class="btn-primario">Salvar Cliente</button>
+            <button type="button" id="btn-cancelar-edicao-cliente" class="btn-outline oculto">Cancelar Edição</button>
+            <span id="feedback-novo-cliente" style="font-size: 0.9rem;"></span>
+          </div>
+        </form>
+      </section>
+
+      <!-- Resumo rápido de clientes -->
+      <section class="grid-cards" style="margin-bottom: 1.5rem;">
+        <article class="card">
+          <h3>Total de Clientes</h3>
+          <p class="numero-destaque" id="resumo-total-clientes">0</p>
+        </article>
+        <article class="card">
+          <h3>Com Cadastro</h3>
+          <p class="numero-destaque" id="resumo-clientes-cadastrados">0</p>
+        </article>
+        <article class="card">
+          <h3>Atendimentos Concluídos</h3>
+          <p class="numero-destaque" id="resumo-atendimentos-clientes">0</p>
+        </article>
+      </section>
+
+      <section class="tabela-responsiva">
+        <table class="tabela-agenda">
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Contato / Login</th>
+              <th>Senha</th>
+              <th>Tipo</th>
+              <th>Agendamentos</th>
+              <th>Total Gasto</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="corpo-tabela-clientes"></tbody>
+        </table>
+        <p id="mensagem-clientes-vazia" class="oculto">Nenhum cliente encontrado para este filtro.</p>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <p>&copy; 2026 Vilão's Barber - Prática de Programação (N2)</p>
+    </footer>
+  </div>
+
+  <script src="js/dados.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/tema.js" defer></script>
+  <script src="js/clientes.js" defer></script>
+</body>
+</html>

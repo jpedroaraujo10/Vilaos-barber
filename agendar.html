@@ -33,53 +33,58 @@
         <h2>Marcar Horário</h2>
         <form id="form-agendamento" novalidate>
           <div class="campo-grupo">
-            <label for="cliente-nome">Nome completo</label>
+            <label for="cliente-nome">Nome completo *</label>
             <input type="text" id="cliente-nome" name="nome" required minlength="3" placeholder="Ex: João Pedro Silva">
             <span class="erro" id="erro-cliente-nome"></span>
           </div>
 
           <div class="campo-grupo">
-            <label for="cliente-telefone">Telefone / WhatsApp</label>
-            <input type="tel" id="cliente-telefone" name="telefone" required placeholder="(62) 99999-9999">
+            <label for="cliente-telefone">Telefone / WhatsApp *</label>
+            <input type="tel" id="cliente-telefone" name="telefone" maxlength="15" required placeholder="(62) 99999-9999">
             <span class="erro" id="erro-cliente-telefone"></span>
           </div>
 
           <div class="campo-grupo">
-            <label for="select-servico">Serviço desejado</label>
-            <select id="select-servico" name="servico" required></select>
-            <span class="erro" id="erro-select-servico"></span>
+            <label for="btn-multi-servicos">Serviços desejados *</label>
+            <div id="multi-select-servicos" class="multi-select-container" style="width: 100%;">
+              <button type="button" id="btn-multi-servicos" class="btn-multi-select" style="width: 100%;">
+                <span id="texto-multi-servicos">Selecione um ou mais serviços</span>
+                <span>&#9662;</span>
+              </button>
+              <div id="dropdown-multi-servicos" class="dropdown-multi-select" style="max-height: 220px; overflow-y: auto;"></div>
+            </div>
+            <span class="erro" id="erro-multi-servicos"></span>
           </div>
 
           <div class="campo-grupo">
-            <label for="select-profissional">Profissional</label>
+            <label for="select-profissional">Profissional *</label>
             <select id="select-profissional" name="profissional" required>
               <option value="">Selecione um barbeiro</option>
-              <option value="Carlos Mendes">Carlos Mendes</option>
-              <option value="Rafael Costa">Rafael Costa</option>
-              <option value="Lucas Alves">Lucas Alves</option>
             </select>
             <span class="erro" id="erro-select-profissional"></span>
           </div>
 
           <div class="linha-dupla">
             <div class="campo-grupo">
-              <label for="data-agendamento">Data</label>
+              <label for="data-agendamento">Data *</label>
               <input type="date" id="data-agendamento" name="data" required>
               <span class="erro" id="erro-data-agendamento"></span>
             </div>
 
             <div class="campo-grupo">
-              <label for="hora-agendamento">Horário</label>
+              <label for="hora-agendamento">Horário *</label>
               <select id="hora-agendamento" name="hora" required>
                 <option value="">Escolha</option>
                 <option value="09:00">09:00</option>
                 <option value="10:00">10:00</option>
                 <option value="11:00">11:00</option>
+                <option value="13:00">13:00</option>
                 <option value="14:00">14:00</option>
                 <option value="15:00">15:00</option>
                 <option value="16:00">16:00</option>
                 <option value="17:00">17:00</option>
                 <option value="18:00">18:00</option>
+                <option value="19:00">19:00</option>
               </select>
               <span class="erro" id="erro-hora-agendamento"></span>
             </div>
@@ -113,6 +118,9 @@
     </footer>
   </div>
 
-  <script type="module" src="js/agendar.js"></script>
+  <script src="js/dados.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/tema.js" defer></script>
+  <script src="js/agendar.js" defer></script>
 </body>
 </html>

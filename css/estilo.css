@@ -28,7 +28,7 @@ body.escuro {
 }
 
 /* Reset e Box Model */
-- {
+* {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -66,6 +66,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.5rem;
   margin-bottom: 1.5rem;
 }
 
@@ -73,6 +74,39 @@ body {
   font-size: 1.3rem;
   color: var(--cor-primaria);
   white-space: nowrap;
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  text-decoration: none;
+}
+
+.logo-img {
+  width: 115px;
+  height: 115px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--cor-primaria);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease;
+}
+
+.logo-img:hover {
+  transform: scale(1.03);
+}
+
+.logo-hero {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--cor-primaria);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  margin: 0 auto 1rem;
+  display: block;
 }
 
 /* Botão de recolher/expandir */
@@ -85,6 +119,7 @@ body {
   font-size: 1.1rem;
   cursor: pointer;
   user-select: none;
+  align-self: flex-start;
 }
 
 .btn-recolher:hover {
@@ -115,6 +150,30 @@ body {
   color: #ffffff;
 }
 
+/* Submenu lateral do item Serviços */
+.submenu-lateral {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-top: 0.35rem;
+  margin-left: 0.85rem;
+  padding-left: 0.65rem;
+  border-left: 2px solid var(--cor-primaria);
+}
+
+.submenu-lateral a {
+  font-size: 0.88rem;
+  font-weight: normal;
+  padding: 0.45rem 0.65rem;
+  color: #cccccc;
+}
+
+.submenu-lateral a.ativo,
+.submenu-lateral a:hover {
+  font-weight: bold;
+}
+
 .menu .btn-secundario {
   width: 100%;
   margin-top: 0.5rem;
@@ -130,6 +189,7 @@ body {
 }
 
 .menu-toggle:checked ~ .barra-lateral .logo,
+.menu-toggle:checked ~ .barra-lateral .logo-link,
 .menu-toggle:checked ~ .barra-lateral .menu {
   display: none;
 }
@@ -310,6 +370,13 @@ body.escuro .badge-categoria {
   margin-bottom: 0.35rem;
 }
 
+/* Asterisco de campo obrigatório em vermelho */
+.asterisco-obrigatorio {
+  color: var(--cor-erro);
+  font-weight: bold;
+  margin-left: 2px;
+}
+
 input[type="text"],
 input[type="email"],
 input[type="password"],
@@ -448,6 +515,64 @@ select.valido {
   display: none;
 }
 
+/* Multi-Select Customizado de Status e Serviços */
+.multi-select-container {
+  position: relative;
+  display: inline-block;
+  min-width: 220px;
+}
+
+.btn-multi-select {
+  width: 100%;
+  padding: 0.65rem;
+  border-radius: 6px;
+  border: 1px solid var(--cor-borda);
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-size: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.btn-multi-select:focus {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 2px;
+}
+
+.dropdown-multi-select {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 100%;
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto);
+  border: 1px solid var(--cor-primaria);
+  border-radius: 6px;
+  padding: 0.5rem;
+  box-shadow: var(--sombra);
+  z-index: 100;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.dropdown-multi-select label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  padding: 0.3rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+.dropdown-multi-select label:hover {
+  background-color: var(--cor-fundo);
+}
+
 .rodape {
   background-color: var(--cor-menu);
   color: #a3a3a3;
@@ -461,6 +586,11 @@ select.valido {
 @media (max-width: 600px) {
   .barra-lateral {
     width: 190px;
+  }
+
+  .logo-img {
+    width: 90px;
+    height: 90px;
   }
 
   .menu-toggle:checked ~ .barra-lateral {
@@ -480,6 +610,10 @@ select.valido {
 
   .barra-filtros select {
     flex: 1;
+  }
+
+  .multi-select-container {
+    flex: 1.2;
   }
 
   .linha-dupla {

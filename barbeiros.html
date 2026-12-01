@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vilão's Barber | Cadastro de Barbeiros</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+  <aside class="barra-lateral">
+    <div class="topo-lateral">
+      <h1 class="logo">Vilão's Barber</h1>
+      <label for="menu-toggle" class="btn-recolher" title="Recolher ou expandir menu">&#9776;</label>
+    </div>
+
+    <nav class="menu">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="servicos.html">Serviços</a></li>
+        <li><a href="agendar.html">Agendar</a></li>
+        <li><a href="agendamentos.html">Agendamentos</a></li>
+        <li><a href="login.html" id="link-auth">Entrar</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <div class="conteudo-principal">
+    <button type="button" id="btn-tema" class="btn-tema-topo" title="Alternar tema">🌙 Escuro</button>
+    <main class="container">
+      <section class="cabecalho-pagina">
+        <h2>Cadastro de Barbeiros</h2>
+        <p>Gerencie os profissionais disponíveis para realização dos atendimentos.</p>
+
+        <div class="barra-filtros" style="flex-wrap: wrap; gap: 10px; align-items: center;">
+          <button type="button" id="btn-toggle-novo-barbeiro" class="btn-primario">+ Novo Barbeiro</button>
+          <input type="text" id="filtro-busca-barbeiro" placeholder="Buscar barbeiro por nome ou especialidade...">
+        </div>
+      </section>
+
+      <section id="painel-novo-barbeiro" class="card oculto" style="margin-bottom: 24px;">
+        <h3 id="titulo-form-barbeiro" style="margin-bottom: 16px;">Cadastrar Novo Barbeiro</h3>
+        <form id="form-barbeiro" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;">
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label for="barbeiro-nome">Nome do Profissional *</label>
+            <input type="text" id="barbeiro-nome" placeholder="Ex: Barbeiro Marcos" required>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label for="barbeiro-telefone">Telefone / WhatsApp *</label>
+            <input type="tel" id="barbeiro-telefone" placeholder="(62) 99999-9999" maxlength="15" required>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label for="barbeiro-especialidade">Especialidade</label>
+            <input type="text" id="barbeiro-especialidade" placeholder="Ex: Degradê, Barba e Sobrancelha">
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label for="barbeiro-status">Situação *</label>
+            <select id="barbeiro-status" required>
+              <option value="Ativo">Ativo (Disponível na agenda)</option>
+              <option value="Inativo">Inativo (Indisponível)</option>
+            </select>
+          </div>
+          <div style="grid-column: 1 / -1; display: flex; gap: 12px; align-items: center; margin-top: 4px;">
+            <button type="submit" id="btn-salvar-barbeiro" class="btn-primario">Salvar Barbeiro</button>
+            <button type="button" id="btn-cancelar-edicao-barbeiro" class="btn-outline oculto">Cancelar Edição</button>
+            <span id="feedback-barbeiro" style="font-size: 0.9rem;"></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="tabela-responsiva">
+        <table class="tabela-agenda">
+          <thead>
+            <tr>
+              <th>Profissional</th>
+              <th>Telefone</th>
+              <th>Especialidade</th>
+              <th>Situação</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="corpo-tabela-barbeiros"></tbody>
+        </table>
+        <p id="mensagem-barbeiros-vazia" class="oculto">Nenhum barbeiro encontrado.</p>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <p>&copy; 2026 Vilão's Barber - Prática de Programação (N2)</p>
+    </footer>
+  </div>
+
+  <script src="js/dados.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/tema.js" defer></script>
+  <script src="js/barbeiros.js" defer></script>
+</body>
+</html>

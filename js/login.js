@@ -1,22 +1,28 @@
-import { inicializarTema } from "./tema.js";
-import {
-  listarUsuarios,
-  salvarUsuario,
-  definirUsuarioLogado,
-  obterUsuarioLogado
-} from "./storage.js";
-
 inicializarTema();
+
 const formLogin = document.getElementById("form-login");
 const formCadastro = document.getElementById("form-cadastro");
 const feedbackLogin = document.getElementById("feedback-login");
 const feedbackCadastro = document.getElementById("feedback-cadastro");
+const linkAuth = document.getElementById("link-auth");
 
-// Se já estiver logado, avisa no topo
+// Se já estiver logado, avisa e permite sair pelo menu
 const usuarioAtual = obterUsuarioLogado();
 if (usuarioAtual) {
-  feedbackLogin.textContent = `Você já está conectado como ${usuarioAtual.nome} (${usuarioAtual.tipo}).`;
+  const papel = usuarioAtual.tipo || usuarioAtual.perfil || "cliente";
+  feedbackLogin.textContent = `Você já está conectado como ${usuarioAtual.nome} (${papel}).`;
   feedbackLogin.className = "feedback sucesso";
+
+  if (linkAuth) {
+    const primeiroNome = usuarioAtual.nome.split(" ")[0];
+    linkAuth.textContent = `Sair (${primeiroNome})`;
+    linkAuth.href = "#";
+    linkAuth.addEventListener("click", function (evento) {
+      evento.preventDefault();
+      sair();
+      window.location.reload();
+    });
+  }
 }
 
 // Evento de Login
@@ -31,7 +37,8 @@ formLogin.addEventListener("submit", function (evento) {
     definirUsuarioLogado({
       nome: "Administrador",
       email: "admin@vilaos.com",
-      tipo: "admin"
+      tipo: "admin",
+      perfil: "admin"
     });
     window.location.href = "agendamentos.html";
     return;
@@ -47,7 +54,8 @@ formLogin.addEventListener("submit", function (evento) {
     definirUsuarioLogado({
       nome: encontrado.nome,
       email: encontrado.email,
-      tipo: "cliente"
+      tipo: "cliente",
+      perfil: "cliente"
     });
     window.location.href = "agendar.html";
   } else {
@@ -85,7 +93,7 @@ formCadastro.addEventListener("submit", function (evento) {
     return;
   }
 
-  salvarUsuario({ nome, email, senha, tipo: "cliente" });
+  salvarUsuario({ nome, email, senha, tipo: "cliente", perfil: "cliente" });
   feedbackCadastro.textContent = "Conta criada com sucesso! Já pode entrar ao lado.";
   feedbackCadastro.className = "feedback sucesso";
   formCadastro.reset();

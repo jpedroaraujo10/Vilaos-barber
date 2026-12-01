@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vilão's Barber | Início</title>
+  <link rel="icon" type="image/jpeg" href="img/logo-vilaos.jpg">
   <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
@@ -12,7 +13,9 @@
 
   <aside class="barra-lateral">
     <div class="topo-lateral">
-      <h1 class="logo">Vilão's Barber</h1>
+      <a href="index.html" class="logo-link">
+        <img src="img/logo-vilaos.jpg" alt="Vilão's Barber" class="logo-img">
+      </a>
       <label for="menu-toggle" class="btn-recolher" title="Recolher ou expandir menu">&#9776;</label>
     </div>
 
@@ -22,6 +25,7 @@
         <li><a href="servicos.html">Serviços</a></li>
         <li><a href="agendar.html">Agendar</a></li>
         <li><a href="agendamentos.html">Meus Agendamentos</a></li>
+        <li><a href="clientes.html" id="link-clientes">Clientes</a></li>
         <li><a href="login.html" id="link-auth">Entrar</a></li>
       </ul>
     </nav>
@@ -31,11 +35,11 @@
     <button type="button" id="btn-tema" class="btn-tema-topo" title="Alternar tema">🌙 Escuro</button>
     <main class="container">
       <section class="hero">
+        <img src="img/logo-vilaos.jpg" alt="Logo Vilão's Barber" class="logo-hero">
         <h2>Estilo, precisão e horário marcado sem espera</h2>
         <p>Escolha o serviço, selecione seu barbeiro preferido e garanta seu horário.</p>
         <div class="acoes-hero">
           <a href="agendar.html" class="btn-primario">Agendar Agora</a>
-          <a href="servicos.html" class="btn-outline">Ver Serviços</a>
         </div>
       </section>
 
@@ -68,6 +72,9 @@
     </footer>
   </div>
 
-  <script type="module" src="js/home.js"></script>
+  <script src="js/dados.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/tema.js" defer></script>
+  <script src="js/home.js" defer></script>
 </body>
 </html>

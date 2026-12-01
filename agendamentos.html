@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vilão's Barber | Meus Agendamentos</title>
+  <title>Vilão's Barber | Agendamentos</title>
   <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
@@ -21,6 +21,7 @@
         <li><a href="servicos.html">Serviços</a></li>
         <li><a href="agendar.html">Agendar</a></li>
         <li><a href="agendamentos.html" class="ativo">Meus Agendamentos</a></li>
+        <li><a href="clientes.html" id="link-clientes">Clientes</a></li>
         <li><a href="login.html" id="link-auth">Entrar</a></li>
       </ul>
     </nav>
@@ -30,18 +31,91 @@
     <button type="button" id="btn-tema" class="btn-tema-topo" title="Alternar tema">🌙 Escuro</button>
     <main class="container">
       <section class="cabecalho-pagina">
-        <h2>Horários Agendados</h2>
-        <p>Acompanhe, conclua ou cancele os agendamentos salvos no navegador.</p>
+        <h2 id="titulo-pagina-agenda">Horários Agendados</h2>
+        <p id="subtitulo-pagina-agenda">Acompanhe, conclua ou cancele os agendamentos salvos no navegador.</p>
 
-        <div class="barra-filtros">
-          <select id="filtro-status">
-            <option value="todos">Todos os status</option>
-            <option value="Pendente">Pendentes</option>
-            <option value="Concluído">Concluídos</option>
-            <option value="Cancelado">Cancelados</option>
+        <div class="barra-filtros" style="flex-wrap: wrap; gap: 10px; align-items: center;">
+          <button type="button" id="btn-toggle-novo-agendamento" class="btn-primario oculto">+ Novo Agendamento</button>
+          <input type="text" id="filtro-busca" placeholder="Buscar cliente, telefone ou serviço...">
+          <select id="filtro-barbeiro">
+            <option value="todos">Todos os barbeiros</option>
+            <option value="Barbeiro Marcos">Barbeiro Marcos</option>
+            <option value="Barbeiro Lucas">Barbeiro Lucas</option>
+            <option value="Barbeiro Rafael">Barbeiro Rafael</option>
           </select>
-          <button type="button" id="btn-limpar-cancelados" class="btn-outline">Limpar Cancelados</button>
+          <input type="date" id="filtro-data" title="Filtrar por data">
+
+          <!-- Campo Multi-Select de Situações -->
+          <div id="multi-select-status" class="multi-select-container">
+            <button type="button" id="btn-multi-status" class="btn-multi-select">
+              <span id="texto-multi-status">Status: Pendentes, Concluídos</span>
+              <span>&#9662;</span>
+            </button>
+            <div id="dropdown-multi-status" class="dropdown-multi-select">
+              <label>
+                <input type="checkbox" name="filtro-status" value="Pendente" checked> Pendentes
+              </label>
+              <label>
+                <input type="checkbox" name="filtro-status" value="Concluído" checked> Concluídos
+              </label>
+              <label>
+                <input type="checkbox" name="filtro-status" value="Cancelado"> Cancelados
+              </label>
+            </div>
+          </div>
+
+          <button type="button" id="btn-limpar-filtros" class="btn-outline">Limpar Filtros</button>
         </div>
+      </section>
+
+      <!-- Formulário rápido exclusivo do Administrador -->
+      <section id="painel-agendar-admin" class="card oculto" style="margin-bottom: 24px;">
+        <h3 style="margin-bottom: 16px;">Novo Agendamento (Admin)</h3>
+        <form id="form-agendar-admin" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;">
+          <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+            <label for="admin-cliente">Nome do Cliente *</label>
+            <input type="text" id="admin-cliente" placeholder="Ex: Carlos Silva" required style="width: 100%;">
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+            <label for="admin-telefone">Telefone / WhatsApp *</label>
+            <input type="text" id="admin-telefone" placeholder="(62) 99999-9999" required style="width: 100%;">
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+            <label for="admin-servico">Serviço *</label>
+            <select id="admin-servico" required style="width: 100%;"></select>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+            <label for="admin-profissional">Barbeiro *</label>
+            <select id="admin-profissional" required style="width: 100%;">
+              <option value="Barbeiro Marcos">Barbeiro Marcos</option>
+              <option value="Barbeiro Lucas">Barbeiro Lucas</option>
+              <option value="Barbeiro Rafael">Barbeiro Rafael</option>
+            </select>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+            <label for="admin-data">Data *</label>
+            <input type="date" id="admin-data" required style="width: 100%;">
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+            <label for="admin-hora">Horário *</label>
+            <select id="admin-hora" required style="width: 100%;">
+              <option value="09:00">09:00</option>
+              <option value="10:00">10:00</option>
+              <option value="11:00">11:00</option>
+              <option value="13:00">13:00</option>
+              <option value="14:00">14:00</option>
+              <option value="15:00">15:00</option>
+              <option value="16:00">16:00</option>
+              <option value="17:00">17:00</option>
+              <option value="18:00">18:00</option>
+              <option value="19:00">19:00</option>
+            </select>
+          </div>
+          <div style="grid-column: 1 / -1; display: flex; gap: 12px; align-items: center; margin-top: 4px;">
+            <button type="submit" class="btn-primario">Confirmar Agendamento</button>
+            <span id="feedback-admin-agendar" style="font-size: 0.9rem;"></span>
+          </div>
+        </form>
       </section>
 
       <section class="tabela-responsiva">
@@ -68,6 +142,9 @@
     </footer>
   </div>
 
-  <script type="module" src="js/agendamentos.js"></script>
+  <script src="js/dados.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/tema.js" defer></script>
+  <script src="js/agendamentos.js" defer></script>
 </body>
 </html>

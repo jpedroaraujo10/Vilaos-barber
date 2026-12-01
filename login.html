@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vilão's Barber - Acesso ao Sistema</title>
+  <link rel="icon" type="image/jpeg" href="img/logo-vilaos.jpg" />
   <link rel="stylesheet" href="css/estilo.css" />
 </head>
 <body>
@@ -11,8 +12,10 @@
 
   <aside class="barra-lateral">
     <div class="topo-lateral">
-      <h1 class="logo">Vilão's Barber</h1>
-      <label for="menu-toggle" class="btn-recolher" title="Recolher/Expandir menu">&#9776;</label>
+      <a href="index.html" class="logo-link">
+        <img src="img/logo-vilaos.jpg" alt="Vilão's Barber" class="logo-img" />
+      </a>
+      <label for="menu-toggle" class="btn-recolher" title="Recolher ou expandir menu">&#9776;</label>
     </div>
 
     <nav class="menu">
@@ -91,6 +94,9 @@
     </footer>
   </div>
 
-  <script type="module" src="js/login.js"></script>
+  <script src="js/dados.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/tema.js" defer></script>
+  <script src="js/login.js" defer></script>
 </body>
 </html>
