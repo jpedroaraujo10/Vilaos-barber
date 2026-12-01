@@ -8,8 +8,10 @@
   <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
+  <!-- checkbox escondido que abre e fecha o menu lateral (igual nas outras telas) -->
   <input type="checkbox" id="menu-toggle" class="menu-toggle">
 
+  <!-- menu lateral: o tema.js esconde os links que o usuario nao pode ver -->
   <aside class="barra-lateral">
     <div class="topo-lateral">
       <h1 class="logo">Vilão's Barber</h1>
@@ -31,10 +33,12 @@
   <div class="conteudo-principal">
     <button type="button" id="btn-tema" class="btn-tema-topo" title="Alternar tema">🌙 Escuro</button>
     <main class="container">
+      <!-- cabeçalho da tela com o titulo e os filtros -->
       <header class="cabecalho-pagina">
         <h2>Relatório de Faturamento</h2>
         <p>Acompanhe o faturamento, o ticket médio e o desempenho de cada barbeiro no período.</p>
 
+        <!-- filtros: mudou qualquer um, o relatorio é gerado de novo -->
         <div class="barra-filtros">
           <select id="filtro-periodo">
             <option value="hoje">Hoje</option>
@@ -42,14 +46,17 @@
             <option value="mes" selected>Este mês</option>
             <option value="todos">Todo o período</option>
           </select>
+          <!-- as opções de barbeiro o tema.js coloca sozinho -->
           <select id="filtro-barbeiro">
             <option value="todos">Todos os barbeiros</option>
           </select>
           <button type="button" id="btn-limpar-filtros" class="btn-outline">Limpar filtros</button>
         </div>
+        <!-- aqui aparece a mensagem de erro se der algum problema -->
         <p id="feedback-relatorio" class="feedback"></p>
       </header>
 
+      <!-- os 4 cards com os numeros do periodo -->
       <section>
         <h2>Resumo do Período</h2>
         <div class="grid-cards">
@@ -72,6 +79,7 @@
         </div>
       </section>
 
+      <!-- ranking dos barbeiros, as linhas são criadas pelo js -->
       <section>
         <h2>Ranking de Barbeiros</h2>
         <div class="tabela-responsiva">
@@ -91,6 +99,7 @@
         </div>
       </section>
 
+      <!-- servicos que mais saíram no periodo -->
       <section>
         <h2>Serviços Mais Realizados</h2>
         <div class="tabela-responsiva">
@@ -106,6 +115,7 @@
           </table>
           <p id="mensagem-servicos-vazia" class="oculto">Nenhum serviço concluído neste período.</p>
         </div>
+        <!-- hora da ultima atualizacao (preenchida no finally do js) -->
         <p id="texto-atualizado"></p>
       </section>
     </main>
@@ -115,6 +125,7 @@
     </footer>
   </div>
 
+  <!-- mesma ordem das outras telas: dados, storage, tema e por ultimo o js da tela -->
   <script src="js/dados.js" defer></script>
   <script src="js/storage.js" defer></script>
   <script src="js/tema.js" defer></script>
