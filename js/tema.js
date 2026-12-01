@@ -152,7 +152,6 @@ function atualizarOpcoesHorarioDisponiveis(selectBarbeiro, inputData, selectHora
 }
 
 function sincronizarBloqueioHorariosDinamico() {
-  // 1. Vincula os campos da tela do Administrador (agendamentos.html)
   const adminBarbeiro = document.querySelector("#admin-profissional");
   const adminData = document.querySelector("#admin-data");
   const adminHora = document.querySelector("#admin-hora");
@@ -164,7 +163,6 @@ function sincronizarBloqueioHorariosDinamico() {
     atualizarAdmin();
   }
 
-  // 2. Vincula os campos da tela do Cliente (agendar.html)
   const clienteBarbeiro = document.querySelector("#select-profissional");
   const clienteData = document.querySelector("#data-agendamento");
   const clienteHora = document.querySelector("#hora-agendamento");
@@ -240,6 +238,25 @@ function inicializarTema() {
       });
     }
 
+    // Injeta o botão Relatórios no menu exclusivo do Administrador
+    if (listaMenu && !listaMenu.querySelector('a[href="relatorios.html"]')) {
+      const liRelatorios = document.createElement("li");
+      const linkRelatorios = document.createElement("a");
+      linkRelatorios.href = "relatorios.html";
+      linkRelatorios.textContent = "Relatórios";
+      if (window.location.pathname.endsWith("relatorios.html")) {
+        linkRelatorios.classList.add("ativo");
+      }
+      liRelatorios.appendChild(linkRelatorios);
+
+      const itemSair = linkAuth ? linkAuth.closest("li") : null;
+      if (itemSair && itemSair.parentElement === listaMenu) {
+        listaMenu.insertBefore(liRelatorios, itemSair);
+      } else {
+        listaMenu.appendChild(liRelatorios);
+      }
+    }
+
     // Remove links avulsos antigos do menu principal se existirem no HTML
     if (listaMenu) {
       ['a[href="clientes.html"]', 'a[href="usuarios.html"]', 'a[href="barbeiros.html"]'].forEach(function (seletor) {
@@ -255,7 +272,7 @@ function inicializarTema() {
   linksMenu.forEach(function (link) {
     const destino = link.getAttribute("href");
     const itemLista = link.closest("li");
-    const rotasAdmin = ["servicos.html", "clientes.html", "usuarios.html", "barbeiros.html"];
+    const rotasAdmin = ["servicos.html", "clientes.html", "usuarios.html", "barbeiros.html", "relatorios.html"];
 
     if (!usuario) {
       if (rotasAdmin.includes(destino) || destino === "agendar.html" || destino === "agendamentos.html") {
