@@ -5,6 +5,34 @@ if (!ehAdmin) {
   window.location.href = usuarioLogado ? "index.html" : "login.html";
 }
 
+function processarImagemServico(arquivo, callback) {
+  if (!arquivo) {
+    callback("");
+    return;
+  }
+
+  const leitor = new FileReader();
+  leitor.onload = function (evento) {
+    const img = new Image();
+    img.onload = function () {
+      const canvas = document.createElement("canvas");
+      const larguraMax = 450;
+      const escala = img.width > larguraMax ? larguraMax / img.width : 1;
+
+      canvas.width = img.width * escala;
+      canvas.height = img.height * escala;
+
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      const base64Compacto = canvas.toDataURL("image/jpeg", 0.8);
+      callback(base64Compacto);
+    };
+    img.src = evento.target.result;
+  };
+  leitor.readAsDataURL(arquivo);
+}
+
 function preencherSelectsCategorias() {
   const categorias = obterListaCategorias();
   const filtroCategoria = document.querySelector("#filtro-categoria-servico");
@@ -142,17 +170,127 @@ function inicializarCadastroServico(renderizarServicos, renderizarTabelaCategori
   const btnToggle = document.querySelector("#btn-toggle-novo-servico");
   const painel = document.querySelector("#painel-novo-servico");
   const form = document.querySelector("#form-novo-servico");
+  const tituloForm = document.querySelector("#titulo-form-servico");
+  const btnSalvar = document.querySelector("#btn-salvar-servico");
   const feedback = document.querySelector("#feedback-novo-servico");
 
-  if (!btnToggle || !painel || !form) return;
+  const btnEscolherImagem = document.querySelector("#btn-escolher-imagem-servico");
+  const btnRemoverImagem = document.querySelector("#btn-remover-imagem-servico");
+  const inputArquivo = document.querySelector("#servico-imagem-arquivo");
+  const inputBase64 = document.querySelector("#servico-imagem-base64");
+  const textoNomeArquivo = document.querySelector("#nome-arquivo-imagem-servico");
+  const imgPreview = document.querySelector("#preview-servico-imagem");
+  const checkDestaque = document.querySelector("#servico-destaque");
+
+  let idEmEdicao = null;
+
+  if (!btnToggle || !painel || !form) return null;
 
   btnToggle.classList.remove("oculto");
 
+  function exibirPreviaImagem(src, nomeTexto) {
+    if (inputBase64) inputBase64.value = src;
+    if (textoNomeArquivo) textoNomeArquivo.textContent = nomeTexto;
+    if (btnRemoverImagem) {
+      btnRemoverImagem.classList.remove("oculto");
+      btnRemoverImagem.style.display = "inline-block";
+    }
+    if (imgPreview) {
+      imgPreview.src = src;
+      imgPreview.classList.remove("oculto");
+      imgPreview.style.display = "block";
+    }
+  }
+
+  function limparImagemSelecionada() {
+    if (inputArquivo) inputArquivo.value = "";
+    if (inputBase64) inputBase64.value = "";
+    if (textoNomeArquivo) textoNomeArquivo.textContent = "Nenhuma imagem selecionada";
+    if (btnRemoverImagem) {
+      btnRemoverImagem.classList.add("oculto");
+      btnRemoverImagem.style.display = "none";
+    }
+    if (imgPreview) {
+      imgPreview.src = "";
+      imgPreview.classList.add("oculto");
+      imgPreview.style.display = "none";
+    }
+  }
+
+  function resetarModoCadastro() {
+    idEmEdicao = null;
+    form.reset();
+    limparImagemSelecionada();
+    if (checkDestaque) checkDestaque.checked = true;
+    if (feedback) feedback.textContent = "";
+    if (tituloForm) tituloForm.textContent = "Cadastrar Novo Serviço";
+    if (btnSalvar) btnSalvar.textContent = "Salvar Serviço";
+  }
+
+  function abrirEdicaoServico(servico) {
+    idEmEdicao = servico.id;
+    if (feedback) feedback.textContent = "";
+    if (tituloForm) tituloForm.textContent = `Editar Serviço: ${servico.nome}`;
+    if (btnSalvar) btnSalvar.textContent = "Salvar Alterações";
+
+    document.querySelector("#servico-nome").value = servico.nome || "";
+    const selectCat = document.querySelector("#servico-categoria");
+    if (selectCat) {
+      if (!Array.from(selectCat.options).some(o => o.value === servico.categoria) && servico.categoria) {
+        const opt = document.createElement("option");
+        opt.value = servico.categoria;
+        opt.textContent = servico.categoria;
+        selectCat.appendChild(opt);
+      }
+      selectCat.value = servico.categoria || "";
+    }
+    document.querySelector("#servico-preco").value = formatarMoeda(servico.preco);
+    document.querySelector("#servico-duracao").value = servico.duracao || "";
+    document.querySelector("#servico-descricao").value = servico.descricao || "";
+    if (checkDestaque) checkDestaque.checked = servico.destaque !== false;
+
+    if (servico.imagem) {
+      exibirPreviaImagem(servico.imagem, "Imagem atual carregada");
+    } else {
+      limparImagemSelecionada();
+    }
+
+    painel.classList.remove("oculto");
+    btnToggle.textContent = "Cancelar Edição";
+    painel.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  if (btnEscolherImagem && inputArquivo) {
+    btnEscolherImagem.addEventListener("click", function () {
+      inputArquivo.click();
+    });
+
+    inputArquivo.addEventListener("change", function () {
+      const arquivo = inputArquivo.files[0];
+      if (!arquivo) return;
+
+      processarImagemServico(arquivo, function (base64) {
+        if (base64) {
+          exibirPreviaImagem(base64, arquivo.name);
+        }
+      });
+    });
+  }
+
+  if (btnRemoverImagem) {
+    btnRemoverImagem.addEventListener("click", limparImagemSelecionada);
+  }
+
   btnToggle.addEventListener("click", function () {
-    const estaOculto = painel.classList.toggle("oculto");
-    btnToggle.textContent = estaOculto ? "+ Novo Serviço" : "Fechar Formulário";
-    if (!estaOculto && feedback) {
-      feedback.textContent = "";
+    const estaOculto = painel.classList.contains("oculto");
+    if (estaOculto) {
+      resetarModoCadastro();
+      painel.classList.remove("oculto");
+      btnToggle.textContent = "Fechar Formulário";
+    } else {
+      resetarModoCadastro();
+      painel.classList.add("oculto");
+      btnToggle.textContent = "+ Novo Serviço";
     }
   });
 
@@ -164,6 +302,8 @@ function inicializarCadastroServico(renderizarServicos, renderizarTabelaCategori
     const precoTexto = document.querySelector("#servico-preco").value.trim().replace(",", ".");
     const duracaoTexto = document.querySelector("#servico-duracao").value.trim();
     const descricao = document.querySelector("#servico-descricao").value.trim();
+    const imagem = inputBase64 ? inputBase64.value : "";
+    const destaque = checkDestaque ? checkDestaque.checked : true;
 
     const preco = parseFloat(precoTexto);
     const duracao = parseInt(duracaoTexto, 10);
@@ -175,25 +315,48 @@ function inicializarCadastroServico(renderizarServicos, renderizarTabelaCategori
     }
 
     const listaAtual = obterListaServicos();
-    const novoServico = {
-      id: Date.now(),
-      nome: nome,
-      categoria: categoria,
-      preco: preco,
-      duracao: duracao,
-      descricao: descricao
-    };
 
-    listaAtual.push(novoServico);
+    if (idEmEdicao !== null) {
+      const indice = listaAtual.findIndex(function (s) {
+        return Number(s.id) === Number(idEmEdicao);
+      });
+
+      if (indice !== -1) {
+        listaAtual[indice] = {
+          ...listaAtual[indice],
+          nome: nome,
+          categoria: categoria,
+          preco: preco,
+          duracao: duracao,
+          descricao: descricao,
+          imagem: imagem,
+          destaque: destaque
+        };
+      }
+    } else {
+      const novoServico = {
+        id: Date.now(),
+        nome: nome,
+        categoria: categoria,
+        preco: preco,
+        duracao: duracao,
+        descricao: descricao,
+        imagem: imagem,
+        destaque: destaque
+      };
+      listaAtual.push(novoServico);
+    }
+
     salvarListaServicos(listaAtual);
 
-    form.reset();
-    feedback.textContent = "";
+    resetarModoCadastro();
     painel.classList.add("oculto");
     btnToggle.textContent = "+ Novo Serviço";
     renderizarServicos();
     if (renderizarTabelaCategorias) renderizarTabelaCategorias();
   });
+
+  return abrirEdicaoServico;
 }
 
 function inicializarPaginaServicos() {
@@ -205,6 +368,7 @@ function inicializarPaginaServicos() {
   preencherSelectsCategorias();
 
   let renderizarTabelaCategorias = null;
+  let abrirEdicaoServico = null;
 
   function removerServico(id) {
     const listaAtual = obterListaServicos();
@@ -245,19 +409,32 @@ function inicializarPaginaServicos() {
       card.style.flexDirection = "column";
       card.style.justifyContent = "space-between";
 
+      const blocoImagem = s.imagem
+        ? `<img src="${s.imagem}" alt="${s.nome}" class="card-servico-img">`
+        : "";
+
       card.innerHTML = `
         <div>
+          ${blocoImagem}
           <span class="badge-categoria">${s.categoria}</span>
           <h3>${s.nome}</h3>
           <p style="color: var(--cor-texto-suave); margin-top: 0.4rem;">${s.descricao}</p>
         </div>
         <div style="margin-top: 1rem;">
           <p class="preco-card">R$ ${formatarMoeda(s.preco)} <small style="font-weight: normal; font-size: 0.85rem;">• ${s.duracao} min</small></p>
-          <button type="button" class="btn-acao btn-cancelar" data-id="${s.id}">Excluir Serviço</button>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn-acao btn-concluir" data-editar="${s.id}">Editar</button>
+            <button type="button" class="btn-acao btn-cancelar" data-excluir="${s.id}">Excluir</button>
+          </div>
         </div>
       `;
 
-      const btnExcluir = card.querySelector("button[data-id]");
+      const btnEditar = card.querySelector("button[data-editar]");
+      btnEditar.addEventListener("click", function () {
+        if (abrirEdicaoServico) abrirEdicaoServico(s);
+      });
+
+      const btnExcluir = card.querySelector("button[data-excluir]");
       btnExcluir.addEventListener("click", function () {
         removerServico(s.id);
       });
@@ -273,7 +450,7 @@ function inicializarPaginaServicos() {
   }
 
   renderizarTabelaCategorias = inicializarCategorias(renderizarServicos);
-  inicializarCadastroServico(renderizarServicos, renderizarTabelaCategorias);
+  abrirEdicaoServico = inicializarCadastroServico(renderizarServicos, renderizarTabelaCategorias);
 
   if (inputBusca) inputBusca.addEventListener("input", renderizarServicos);
   if (selectCategoria) selectCategoria.addEventListener("change", renderizarServicos);

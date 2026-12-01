@@ -127,25 +127,6 @@ function inicializarPaginaAgendamentos() {
     });
   }
 
-  function obterListaAgendamentos() {
-    if (typeof CHAVE_AGENDAMENTOS !== "undefined" && typeof carregar === "function") {
-      return carregar(CHAVE_AGENDAMENTOS, []);
-    }
-    try {
-      return JSON.parse(localStorage.getItem("vilaos_agendamentos_v1")) || [];
-    } catch (e) {
-      return [];
-    }
-  }
-
-  function salvarListaAgendamentos(lista) {
-    if (typeof CHAVE_AGENDAMENTOS !== "undefined" && typeof salvar === "function") {
-      salvar(CHAVE_AGENDAMENTOS, lista);
-    } else {
-      localStorage.setItem("vilaos_agendamentos_v1", JSON.stringify(lista));
-    }
-  }
-
   function alterarStatus(id, novoStatus) {
     const lista = obterListaAgendamentos();
     const item = lista.find(ag => Number(ag.id) === Number(id));

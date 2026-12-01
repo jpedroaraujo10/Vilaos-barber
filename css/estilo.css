@@ -196,10 +196,43 @@ body {
 
 /* Coluna da direita (conteúdo + rodapé) */
 .conteudo-principal {
+  position: relative;
+  z-index: 1;
   flex: 1;
   display: flex;
   flex-direction: column;
   min-width: 0;
+}
+
+/* Marca d'água centralizada no fundo da área principal */
+.conteudo-principal::before {
+  content: "";
+  position: fixed;
+  top: 50%;
+  left: calc(50% + 120px);
+  transform: translate(-50%, -50%);
+  width: min(640px, 78vw);
+  height: min(640px, 78vw);
+  background-image: url("../img/logo-vilaos.jpg");
+  background-size: cover;
+  background-position: center;
+  border-radius: 50%;
+  opacity: 0.09;
+  filter: contrast(1.1);
+  pointer-events: none;
+  z-index: -1;
+  transition: left 0.25s ease, opacity 0.25s ease;
+}
+
+/* Ajuste da marca d'água no tema escuro */
+body.escuro .conteudo-principal::before {
+  opacity: 0.12;
+  filter: contrast(1.12) drop-shadow(0 0 24px rgba(212, 175, 55, 0.22));
+}
+
+/* Centraliza a marca d'água quando o menu lateral estiver recolhido */
+.menu-toggle:checked ~ .conteudo-principal::before {
+  left: calc(50% + 30px);
 }
 
 .container {
@@ -512,7 +545,7 @@ select.valido {
 }
 
 .oculto {
-  display: none;
+  display: none !important;
 }
 
 /* Multi-Select Customizado de Status e Serviços */
@@ -597,6 +630,12 @@ select.valido {
     width: 48px;
     padding: 0.75rem 0.25rem;
   }
+
+  .conteudo-principal::before {
+    left: 50%;
+    width: 340px;
+    height: 340px;
+  }
 }
 
 @media (min-width: 768px) {
@@ -665,4 +704,24 @@ body.escuro .btn-tema-topo {
 body.escuro .btn-tema-topo:hover {
   background-color: #d4af37;
   color: #111111;
+}
+
+.card-servico-img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+/* Torna o ícone e o calendário nativo claros e visíveis no modo escuro */
+body.escuro input[type="date"] {
+  color-scheme: dark;
+}
+
+body.escuro input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(1.3);
+  opacity: 1;
+  cursor: pointer;
 }

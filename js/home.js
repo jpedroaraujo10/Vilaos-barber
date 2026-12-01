@@ -1,152 +1,166 @@
-// Intercepta cliques em qualquer botão/link de agendamento antes mesmo do navegador navegar
-document.addEventListener("click", function (evento) {
-  const usuario = typeof obterUsuarioLogado === "function" ? obterUsuarioLogado() : null;
-  if (usuario) return; // Se estiver logado, mantém o comportamento normal
-
-  const alvo = evento.target.closest("a, button");
-  if (!alvo) return;
-
-  const texto = alvo.textContent.trim().toLowerCase();
-  const href = (alvo.getAttribute("href") || "").toLowerCase();
-  const onclickAttr = (alvo.getAttribute("onclick") || "").toLowerCase();
-
-  if (
-    texto.includes("agendar") ||
-    href.includes("agendar") ||
-    onclickAttr.includes("agendar")
-  ) {
-    evento.preventDefault();
-    evento.stopImmediatePropagation();
-    window.location.href = "login.html";
-  }
-}, true);
-
-// Atualiza o link do menu lateral conforme o usuário logado
-function atualizarMenuAuth() {
-  const linkAuth = document.querySelector("#link-auth");
-  if (!linkAuth) return;
-
-  const usuario = obterUsuarioLogado();
-  if (usuario) {
-    const primeiroNome = usuario.nome.split(" ")[0];
-    linkAuth.textContent = `Sair (${primeiroNome})`;
-    linkAuth.href = "#";
-    linkAuth.addEventListener("click", function (evento) {
-      evento.preventDefault();
-      if (typeof sairUsuario === "function") {
-        sairUsuario();
-      } else if (typeof sair === "function") {
-        sair();
-      }
-      window.location.href = "login.html";
-    });
-  } else {
-    linkAuth.textContent = "Entrar";
-    linkAuth.href = "login.html";
-  }
-}
-
-// Criação dinâmica de elementos no DOM com createElement
 function criarCardServico(servico) {
-  const usuario = obterUsuarioLogado();
-  const destino = usuario ? "agendar.html" : "login.html";
-
   const card = document.createElement("article");
   card.classList.add("card");
+  card.style.display = "flex";
+  card.style.flexDirection = "column";
+  card.style.justifyContent = "space-between";
+
+  const blocoImagem = servico.imagem
+    ? `<img src="${servico.imagem}" alt="${servico.nome}" class="card-servico-img">`
+    : "";
 
   card.innerHTML = `
-    <span class="badge-categoria">${servico.categoria}</span>
-    <h3>${servico.nome}</h3>
-    <p>${servico.descricao}</p>
-    <p class="preco-card">R$ ${formatarMoeda(servico.preco)} (${servico.duracao} min)</p>
-    <a href="${destino}" class="btn-primario">Agendar</a>
+    <div>
+      ${blocoImagem}
+      <span class="badge-categoria">${servico.categoria}</span>
+      <h3>${servico.nome}</h3>
+      <p style="color: var(--cor-texto-suave); margin-top: 0.4rem;">${servico.descricao}</p>
+    </div>
+    <div style="margin-top: 1rem;">
+      <p class="preco-card">R$ ${formatarMoeda(servico.preco)} <small style="font-weight: normal; font-size: 0.85rem;">• ${servico.duracao} min</small></p>
+      <a href="agendar.html?servico=${servico.id}" class="btn-outline">Agendar</a>
+    </div>
   `;
 
   return card;
 }
 
-function inicializarHome() {
-  const usuario = obterUsuarioLogado();
-  const ehAdmin = usuario && (usuario.perfil === "admin" || usuario.tipo === "admin");
+function obterDataHojeISO() {
+  const agora = new Date();
+  const ano = agora.getFullYear();
+  const mes = String(agora.getMonth() + 1).padStart(2, "0");
+  const dia = String(agora.getDate()).padStart(2, "0");
+  return `${ano}-${mes}-${dia}`;
+}
 
-  // Oculta o botão "Ver Serviços" do banner para visitantes sem login e clientes
-  if (!ehAdmin) {
-    const btnVerServicos = document.querySelector('.acoes-hero a[href="servicos.html"]');
-    if (btnVerServicos) {
-      btnVerServicos.style.display = "none";
-    }
+function normalizarDataParaISO(dataStr) {
+  if (!dataStr) return "";
+  const limpo = String(dataStr).trim().split("T")[0];
+  if (/^\d{4}-\d{2}-\d{2}$/.test(limpo)) {
+    return limpo;
+  }
+  const br = limpo.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (br) {
+    return `${br[3]}-${br[2]}-${br[1]}`;
+  }
+  return limpo;
+}
+
+function atualizarMenuLateral(usuario, ehAdmin) {
+  const linkAuth = document.querySelector("#link-auth");
+  const linkClientes = document.querySelector("#link-clientes");
+
+  if (linkClientes) {
+    linkClientes.parentElement.style.display = ehAdmin ? "" : "none";
   }
 
-  // Ajusta o atributo href dos links de agendamento na tela inicial se não estiver logado
-  if (!usuario) {
-    const linksAgendar = document.querySelectorAll('a[href="agendar.html"]');
-    linksAgendar.forEach(function (link) {
-      link.setAttribute("href", "login.html");
+  if (linkAuth && usuario) {
+    const rotuloPerfil = ehAdmin ? "Administrador" : (usuario.nome || "Cliente");
+    linkAuth.textContent = `Sair (${rotuloPerfil})`;
+    linkAuth.href = "#";
+    linkAuth.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (typeof sairUsuario === "function") {
+        sairUsuario();
+      } else {
+        localStorage.removeItem("vilaos_barber_sessao");
+      }
+      window.location.href = "login.html";
     });
   }
+}
 
-  // Obtém a data atual no formato local YYYY-MM-DD
-  const hoje = new Date();
-  const ano = hoje.getFullYear();
-  const mes = String(hoje.getMonth() + 1).padStart(2, "0");
-  const dia = String(hoje.getDate()).padStart(2, "0");
-  const hojeISO = `${ano}-${mes}-${dia}`;
+function inicializarHome() {
+  const usuario = typeof obterUsuarioLogado === "function" ? obterUsuarioLogado() : null;
+  const ehAdmin = Boolean(
+    usuario && (
+      usuario.tipo === "admin" ||
+      usuario.perfil === "admin" ||
+      String(usuario.email || "").toLowerCase() === "admin@vilaos.com"
+    )
+  );
 
-  const todosAgendamentos = carregar(CHAVE_AGENDAMENTOS, []);
+  atualizarMenuLateral(usuario, ehAdmin);
+
   const elTotal = document.querySelector("#total-agendamentos");
   const elPendentes = document.querySelector("#total-pendentes");
   const elConcluidos = document.querySelector("#total-concluidos");
+  const secaoResumo = elTotal ? elTotal.closest("section") : null;
+  const subtituloHero = document.querySelector(".hero p");
+  const acoesHero = document.querySelector(".acoes-hero");
 
-  if (ehAdmin) {
-    // Administrador: exibe todos os agendamentos e mantém os 3 cards (Total, Pendentes, Concluídos)
-    let pendentes = 0;
-    let concluidos = 0;
-
-    for (let i = 0; i < todosAgendamentos.length; i++) {
-      if (todosAgendamentos[i].status === "Pendente") {
-        pendentes++;
-      } else if (todosAgendamentos[i].status === "Concluído") {
-        concluidos++;
-      }
+  if (!ehAdmin) {
+    if (secaoResumo) {
+      secaoResumo.classList.add("oculto");
     }
 
-    elTotal.textContent = todosAgendamentos.length;
-    elPendentes.textContent = pendentes;
-    elConcluidos.textContent = concluidos;
+    if (subtituloHero) {
+      subtituloHero.textContent = "Escolha seu corte ou barba, selecione seu barbeiro preferido e agende seu horário.";
+    }
+
+    if (acoesHero) {
+      acoesHero.innerHTML = `
+        <a href="agendar.html" class="btn-primario">Agendar Horário</a>
+        <a href="agendamentos.html" class="btn-outline">Meus Agendamentos</a>
+      `;
+    }
   } else {
-    // Sem login ou Cliente: mostra apenas quantos cortes estão marcados na barbearia hoje
-    let marcadosHoje = 0;
-    for (let i = 0; i < todosAgendamentos.length; i++) {
-      const item = todosAgendamentos[i];
-      if (item.data === hojeISO && item.status !== "Cancelado") {
-        marcadosHoje++;
-      }
+    if (secaoResumo) {
+      secaoResumo.classList.remove("oculto");
     }
 
-    const cardTotal = elTotal.closest(".card");
-    const tituloCard = cardTotal.querySelector("h3");
-    if (tituloCard) {
-      tituloCard.textContent = "Marcados Hoje";
-    }
-    elTotal.textContent = marcadosHoje;
+    const hojeISO = obterDataHojeISO();
+    const todosAgendamentos = typeof obterListaAgendamentos === "function"
+      ? obterListaAgendamentos()
+      : (typeof AGENDAMENTOS !== "undefined" ? AGENDAMENTOS : []);
 
-    // Oculta os cards de Pendentes e Concluídos
-    if (elPendentes) elPendentes.closest(".card").style.display = "none";
-    if (elConcluidos) elConcluidos.closest(".card").style.display = "none";
+    const normalizar = function (texto) {
+      return String(texto || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim()
+        .toLowerCase();
+    };
+
+    const agendamentosHoje = todosAgendamentos.filter(function (a) {
+      const dataAg = normalizarDataParaISO(a.data || a.dataAgendamento);
+      return dataAg === hojeISO && normalizar(a.status) !== "cancelado";
+    });
+
+    const total = agendamentosHoje.length;
+    const pendentes = agendamentosHoje.filter(function (a) {
+      const st = normalizar(a.status);
+      return st === "pendente" || st === "agendado" || st === "confirmado" || st === "";
+    }).length;
+    const concluidos = agendamentosHoje.filter(function (a) {
+      const st = normalizar(a.status);
+      return st === "concluido" || st === "finalizado";
+    }).length;
+
+    if (elTotal) elTotal.textContent = total;
+    if (elPendentes) elPendentes.textContent = pendentes;
+    if (elConcluidos) elConcluidos.textContent = concluidos;
   }
 
   const container = document.querySelector("#lista-destaques");
+  if (!container) return;
   container.replaceChildren();
 
-  for (const servico of SERVICOS) {
-    if (servico.destaque) {
-      container.appendChild(criarCardServico(servico));
-    }
+  const listaServicos = typeof obterListaServicos === "function" ? obterListaServicos() : SERVICOS;
+  const destaques = listaServicos.filter(function (servico) {
+    return servico.destaque !== false;
+  });
+
+  const paraExibir = destaques.length > 0 ? destaques : listaServicos;
+
+  for (const servico of paraExibir) {
+    container.appendChild(criarCardServico(servico));
   }
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-  inicializarTema();
-  atualizarMenuAuth();
+  if (typeof inicializarTema === "function") {
+    inicializarTema();
+  }
   inicializarHome();
 });
